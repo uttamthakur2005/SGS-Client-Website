@@ -1,0 +1,27 @@
+name: Daily backup
+on:
+  schedule:
+    - cron: '30 20 * * *' # roz raat 2:00 IST ke aaspaas
+  workflow_dispatch:
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --omit=dev
+      - run: node scripts/backup.js
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+      - run: |
+          test -n "$BACKUP_PASSWORD"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in backup.json -out backup.json.enc -pass env:BACKUP_PASSWORD
+          rm backup.json
+        env:
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backup
+          path: backup.json.enc
+          retention-days: 90
