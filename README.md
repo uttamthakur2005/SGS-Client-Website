@@ -14,7 +14,7 @@
 
 ## Apni details
 - Business name, owner, phone, WhatsApp number, city, address aur email: `client/config.js`
-- WhatsApp number country code ke saath likhein, `+` ya spaces ke bina (example: `919662984241`)
+- WhatsApp number country code ke saath likhein, `+` ya spaces ke bina (example: ``)
 - Homepage ke WhatsApp buttons chat kholte hain; quote form se details pre-filled WhatsApp message mein bhej sakte hain
 
 ## Live karna
@@ -32,17 +32,3 @@ Enquiries: Atlas > Browse Collections > quotes
 1. Google Search Console mein domain verify karo, `/sitemap.xml` submit karo, homepage par Request Indexing
 2. Google Business Profile banao aur website link daalo
 3. Customers se reviews lo
-
-## Admin page (`/admin`)
-`node scripts/hash-password.js` chalao, output ko Render > Environment mein `ADMIN_PASSWORD_HASH` mein daalo. `SESSION_SECRET` mein lamba random text daalo.
-Dashboard ke daily overview card ko click karke us date ki enquiries dekho; results 50 per page hain. Date select hone par “Mark all read” sirf us din ki enquiries par apply hota hai.
-
-## Backup
-GitHub repo (private) > Settings > Secrets and variables > Actions: `MONGODB_URI` aur `BACKUP_PASSWORD` daalo.
-Actions > Daily backup > Run workflow se test karo. Password khoya to backup nahi khulega.
-
-Kholna: `openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in backup.json.enc -out backup.json`
-Wapas daalna: `node --env-file=.env scripts/restore.js backup.json`
-
-## Analytics
-Render mein `GA_ID` daalo. Cookie banner tabhi dikhega.
